@@ -1,0 +1,38 @@
+========================================================================
+║                          TEST SUITE REPORT                           ║
+========================================================================
+
+  Generated : 2026-05-17 13:00:05
+
+  [PASS]  SHA-256 determinism (same input → same output)    0.021 ms
+  [PASS]  SHA-256 known vector (empty string)                 0.011 ms
+  [PASS]  SHA-256 known vector (abc)                          0.007 ms
+  [PASS]  SHA-256 avalanche (1-bit change → different hash) 0.016 ms
+  [PASS]  Hash combine(L,R) != combine(R,L) (order matters)   0.038 ms
+  [PASS]  Batch hash matches sequential                       0.043 ms
+  [PASS]  Single-leaf tree: root == leaf hash                 0.015 ms
+  [PASS]  Two-leaf tree: root == combine(h0,h1)               0.036 ms
+  [PASS]  Power-of-two leaf count (16)                        0.193 ms
+  [PASS]  Odd leaf count (7)                                  0.073 ms
+  [PASS]  Tree metrics: leaf + internal == total              1.205 ms
+  [PASS]  Proof round-trip: first leaf                        0.756 ms
+  [PASS]  Proof round-trip: last leaf                         0.727 ms
+  [PASS]  Proof round-trip: random 1000 leaves                15.150 ms
+  [PASS]  Tampered proof rejected                             0.640 ms
+  [PASS]  Wrong root rejected in static verify                0.054 ms
+  [PASS]  simulate_tamper changes root                        2.205 ms
+  [PASS]  simulate_tamper: original root still valid          0.139 ms
+  [PASS]  Single-byte tamper detected across all leaves       1.907 ms
+  [PASS]  Empty tree: root_hash() throws                      0.101 ms
+  [PASS]  Single byte data                                    0.010 ms
+  [PASS]  Out-of-range proof index returns nullopt            0.040 ms
+  [PASS]  Large dataset (100k leaves): build succeeds         1160.774 ms
+  [PASS]  Deterministic root: same input → same root (rebuild)22.918 ms
+  [PASS]  Different input order → different root            0.121 ms
+  [PASS]  Stress: build tree with 200000 leaves               2311.143 ms
+  [PASS]  Stress: 100 random proofs on 200000-leaf tree       2170.474 ms
+
+  ─────────────────────────────────────────────────────
+  27/27 passed
+
+========================================================================

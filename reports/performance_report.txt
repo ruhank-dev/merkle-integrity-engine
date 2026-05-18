@@ -1,0 +1,85 @@
+========================================================================
+║                     PERFORMANCE ANALYSIS REPORT                      ║
+========================================================================
+
+  Generated : 2026-05-17 13:00:19
+
+  Total Measurements : 15
+  Total Exec Time    : 8186.10 ms
+
+------------------------------------------------------------------------
+Operation                 Time (ms)     Dataset Size    Throughput        Notes
+------------------------------------------------------------------------
+Hash Throughput           5.359         1000            186584/s          186584 hashes/sec
+Hash Throughput           25.131        5000            198954/s          198954 hashes/sec
+Hash Throughput           50.909        10000           196430/s          196430 hashes/sec
+Hash Throughput           258.979       50000           193065/s          193065 hashes/sec
+Hash Throughput           543.356       100000          184041/s          184041 hashes/sec
+Tree Build                11.358        1000            88045/s           height=11
+Proof Gen                 0.005         1000            204081632/s       single proof, leaf=500
+Tree Build                108.000       10000           92592/s           height=15
+Proof Gen                 0.008         10000           1282051282/s      single proof, leaf=5000
+Tree Build                570.442       50000           87651/s           height=17
+Proof Gen                 0.010         50000           4950495049/s      single proof, leaf=25000
+Tree Build                1090.359      100000          91712/s           height=18
+Proof Gen                 0.015         100000          6622516556/s      single proof, leaf=50000
+Tree Build                5522.149      500000          90544/s           height=20
+Proof Gen                 0.018         500000          28409090909/s     single proof, leaf=250000
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                     SCALING BENCHMARK RESULTS                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+Operation                   Dataset     Time (ms)     Throughput          Notes
+----------------------------------------------------------------------------------------
+Hash Throughput             1000        5.359         186585/s            186584 hashes/sec
+Hash Throughput             5000        25.131        198954/s            198954 hashes/sec
+Hash Throughput             10000       50.909        196430/s            196430 hashes/sec
+Hash Throughput             50000       258.979       193066/s            193065 hashes/sec
+Hash Throughput             100000      543.356       184042/s            184041 hashes/sec
+Tree Build                  1000        11.358        88045/s             height=11
+Proof Gen                   1000        0.005         204081633/s         single proof, leaf=500
+Tree Build                  10000       108.000       92592/s             height=15
+Proof Gen                   10000       0.008         1282051282/s        single proof, leaf=5000
+Tree Build                  50000       570.442       87651/s             height=17
+Proof Gen                   50000       0.010         4950495050/s        single proof, leaf=25000
+Tree Build                  100000      1090.359      91713/s             height=18
+Proof Gen                   100000      0.015         6622516556/s        single proof, leaf=50000
+Tree Build                  500000      5522.149      90544/s             height=20
+Proof Gen                   500000      0.018         28409090909/s       single proof, leaf=250000
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│               PARALLEL vs SEQUENTIAL COMPARISON                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+Note: Parallel speedup is often sub-linear for Merkle hashing because:
+  • SHA-256 is memory-bandwidth-bound, not compute-bound at small sizes.
+  • Thread launch overhead (~50-200µs/thread) dominates for fast ops.
+  • Modern CPUs have per-core L1/L2 caches; multi-threaded hashing
+    causes cache-line contention on shared output vectors.
+  • The OS scheduler may time-slice threads inefficiently on ≤4-core VMs.
+
+Configuration               Time (ms)     Throughput          Notes
+------------------------------------------------------------------------
+Sequential (1 thread)       665.495       150264/s            Baseline
+2 threads                   799.155       125132/s            Speedup: 0.83x
+4 threads                   1543.562      64785/s             Speedup: 0.43x
+8 threads                   2106.781      47466/s             Speedup: 0.32x
+
+
+┌─────────────────────────────────────────────────────┐
+│              PROOF LATENCY DISTRIBUTION              │
+└─────────────────────────────────────────────────────┘
+  Samples : 500
+  Min     : 0.003 ms
+  P50     : 0.004 ms
+  P95     : 0.014 ms
+  P99     : 0.025 ms
+  Max     : 0.042 ms
+  Mean    : 0.005 ms
+
+========================================================================
+  End of Report
+========================================================================

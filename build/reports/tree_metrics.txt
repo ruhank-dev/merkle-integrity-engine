@@ -1,0 +1,18 @@
+========================================================================
+║                    MERKLE TREE STRUCTURAL METRICS                    ║
+========================================================================
+
+  Generated : 2026-05-17 12:47:37
+
+  Leaf nodes                  1519579
+  Internal nodes              1519578
+  Total nodes                 3039157
+  Tree height                 22
+  Avg proof length            21.00 hops
+  Memory per node             128 bytes (est.)
+  Total memory (est.)         370.99 MB
+
+  Node ratio (leaves/total) : 50.00%
+  Proof O(log N) check      : log2(1519579) = 20.54
+
+========================================================================

@@ -1,0 +1,30 @@
+========================================================================
+║                  LARGE-SCALE INTEGRITY TEST REPORT                   ║
+========================================================================
+
+  Generated : 2026-05-17 13:00:58
+  Dataset   : ..\data\Digital_Music.json
+
+  Records Processed : 1519579
+  Root Hash         : 3038c6e3f68e00ff12f7c1c980653609058bda8e71e38a0b87fdb94260ff3eeb
+
+  Test Results
+  ────────────
+  ✓ Data Loading
+  ✓ Tree Construction
+  ✓ Integrity Verification
+  ✓ Proof Performance
+  ✓ Tampering Detection
+  ✓ Memory Analysis
+
+  Performance
+  ───────────
+  Tree Build                20391.98 ms
+
+  Tree Metrics
+  ────────────
+  Leaf nodes   : 1519579
+  Tree height  : 22
+  Memory (est.): 370.99 MB
+
+========================================================================

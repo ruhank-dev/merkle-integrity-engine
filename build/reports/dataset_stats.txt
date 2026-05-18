@@ -1,0 +1,19 @@
+========================================================================
+║                       DATASET ANALYSIS REPORT                        ║
+========================================================================
+
+  Generated : 2026-05-17 12:47:37
+
+  File                        ..\data\Digital_Music.json
+  File size                   720.18 MB (755164975 bytes)
+  Total lines                 1584082
+  Valid records               1519579
+  Malformed records           0
+  Duplicate records           64503
+  Avg record size             495.91 bytes
+  Load time                   4983.71 ms
+  Preprocess time             2201.86 ms
+
+  Load throughput : 304909.29 records/sec
+
+========================================================================

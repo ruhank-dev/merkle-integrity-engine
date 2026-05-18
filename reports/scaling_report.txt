@@ -1,0 +1,37 @@
+========================================================================
+║                       DATASET SCALING ANALYSIS                       ║
+========================================================================
+
+  Generated : 2026-05-17 13:00:19
+
+  Complexity Analysis
+  ───────────────────
+  Tree build      : O(N log N)  — hash N leaves, then N-1 internal nodes
+  Proof generation: O(log N)    — one hash per tree level
+  Proof size      : O(log N)    — one sibling hash per level
+  Memory          : O(N)        — 2N-1 nodes total
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                     SCALING BENCHMARK RESULTS                       │
+└─────────────────────────────────────────────────────────────────────┘
+
+Operation                   Dataset     Time (ms)     Throughput          Notes
+----------------------------------------------------------------------------------------
+Hash Throughput             1000        5.359         186585/s            186584 hashes/sec
+Hash Throughput             5000        25.131        198954/s            198954 hashes/sec
+Hash Throughput             10000       50.909        196430/s            196430 hashes/sec
+Hash Throughput             50000       258.979       193066/s            193065 hashes/sec
+Hash Throughput             100000      543.356       184042/s            184041 hashes/sec
+Tree Build                  1000        11.358        88045/s             height=11
+Proof Gen                   1000        0.005         204081633/s         single proof, leaf=500
+Tree Build                  10000       108.000       92592/s             height=15
+Proof Gen                   10000       0.008         1282051282/s        single proof, leaf=5000
+Tree Build                  50000       570.442       87651/s             height=17
+Proof Gen                   50000       0.010         4950495050/s        single proof, leaf=25000
+Tree Build                  100000      1090.359      91713/s             height=18
+Proof Gen                   100000      0.015         6622516556/s        single proof, leaf=50000
+Tree Build                  500000      5522.149      90544/s             height=20
+Proof Gen                   500000      0.018         28409090909/s       single proof, leaf=250000
+
+========================================================================

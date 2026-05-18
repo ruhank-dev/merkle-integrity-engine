@@ -1,0 +1,20 @@
+Operation,ElapsedMs,Throughput,DatasetSize,Threads,MemoryBytes,Notes
+Hash Throughput,6.2328,160442,1000,1,6012928,160441 hashes/sec
+Hash Throughput,25.386,196959,5000,1,6172672,196958 hashes/sec
+Hash Throughput,49.8223,200713,10000,1,6492160,200713 hashes/sec
+Hash Throughput,254.08,196788,50000,1,8093696,196788 hashes/sec
+Hash Throughput,506.07,197601,100000,1,9695232,197601 hashes/sec
+Tree Build,11.612,86117.8,1000,1,6889472,height=11
+Proof Gen,0.0046,2.17391e+08,1000,1,6889472,single proof, leaf=500
+Tree Build,114.704,87180.5,10000,1,10944512,height=15
+Proof Gen,0.0089,1.1236e+09,10000,1,10944512,single proof, leaf=5000
+Tree Build,563.125,88790.2,50000,1,32010240,height=17
+Proof Gen,0.0088,5.68182e+09,50000,1,32010240,single proof, leaf=25000
+Tree Build,1114.72,89708.7,100000,1,58408960,height=18
+Proof Gen,0.0124,8.06452e+09,100000,1,58408960,single proof, leaf=50000
+Tree Build,6017.87,83085.8,500000,1,270184448,height=20
+Proof Gen,0.0148,3.37838e+10,500000,1,270184448,single proof, leaf=250000
+Sequential (1 thread),599.7,166750,100000,1,14856192,Baseline
+2 threads,967.156,103396,100000,2,15618048,Speedup: 0.62x
+4 threads,1563.75,63948.8,100000,4,16150528,Speedup: 0.38x
+8 threads,2029.62,49270.4,100000,8,16703488,Speedup: 0.30x
